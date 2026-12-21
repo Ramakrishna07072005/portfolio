@@ -2,229 +2,202 @@
  * =============================================================================
  * PROJECTS DATA REPOSITORY
  * =============================================================================
- * To ADD, EDIT, or REMOVE projects:
- * Simply modify this array! The website UI automatically updates all cards,
- * filters, and detailed modal popups.
- *
- * HOW TO ADD A NEW PROJECT:
- * 1. Copy one of the project objects below.
- * 2. Paste it into the `projects` array.
- * 3. Fill in:
- *    - id: Unique slug (e.g. "my-project-name")
- *    - title: Human-readable project title
- *    - category: "Robotics" | "Motor Control" | "IoT & Embedded" | "Power Electronics"
- *    - shortDescription: 1-2 sentence overview for the card
- *    - description: Full technical summary for the modal
- *    - hardware: Array of hardware chips/boards used
- *    - software: Array of firmware/software tools
- *    - features: Array of key capabilities
- *    - contribution: What you personally designed/built
- *    - image: Path to main photo/diagram in `./projects/...`
- * 4. Save this file, test locally (`npm run dev`), then commit & push!
+ * Grounded in Notion engineering logs (IRIS robot, AtomQUEST BLDC fan controller)
+ * and resume records. Explicitly separates demonstrated/validated results from
+ * planned or pending validation items.
  * =============================================================================
  */
 
 export const projects = [
   {
+    id: "atomquest-2026-bldc-controller",
+    featured: true,
+    title: "AtomQUEST 2026 – Adaptive BLDC Fan Controller",
+    subtitle: "Two-Board ESP32-WROOM-32 & 3-Phase IR2104 / IRFZ44N Motor Drive",
+    category: "Motor Control",
+    year: "2026",
+    status: "Round 3 Demonstrated",
+    team: "Team Bug Breaker (Track 1) — with Jayamprakash (PTU) & Gopinath (ACET)",
+    image: "./projects/atomquest-bldc/driver-pcb.jpg",
+    gallery: [
+      "./projects/atomquest-bldc/driver-pcb.jpg",
+      "./projects/atomquest-bldc/controller-pcb.jpg",
+      "./projects/atomquest-bldc/dashboard.png",
+      "./projects/atomquest-bldc/architecture.png"
+    ],
+    shortDescription:
+      "Custom two-PCB ESP32-WROOM-32 and three-phase IR2104/IRFZ44N BLDC fan controller combining HLK-LD2420 mmWave presence radar, SHT30 temperature sensing, and a real-time Wi-Fi dashboard.",
+    description:
+      "Developed for the AtomQUEST 2026 BLDC fan efficiency challenge (Track 1, Round 3 submitted November 26, 2026) with teammates Jayamprakash (PTU) and Gopinath (ACET). The architecture splits low-voltage control and sensor interfaces onto a custom ESP32-WROOM-32 controller PCB and high-current switching onto a dedicated three-phase inverter PCB linked via JST connectors. Tested at 12 V DC up to 2 A (~24 W electrical input estimate) with stable open-loop six-step V/f motor rotation and adaptive room-condition speed control.",
+    hardware: [
+      "ESP32-WROOM-32 Microcontroller (Custom Single-Sided Controller PCB)",
+      "3x IR2104 Half-Bridge Gate Driver ICs with Bootstrap Circuits",
+      "6x IRFZ44N N-Channel Power MOSFETs (3-Phase Inverter Stage)",
+      "LM339 Comparator Stage (Passive BEMF Logic Monitoring on GPIO 34/35/14)",
+      "HLK-LD2420 24 GHz Human-Presence Radar Sensor (UART2)",
+      "SHT30 Temperature & Relative Humidity Sensor (I2C)",
+      "16-LED WS2812B ARGB Ring & Transistor-Driven Active Buzzer",
+      "7805 / 3.3V Logic Power Rails & JST Inter-Board Bus",
+      "Provisioned Headers (Unpopulated in R3): ACS712 Current & ZMPT101B Voltage"
+    ],
+    software: [
+      "ESP32 Arduino Core 3.x Dual-Core Non-Blocking Firmware",
+      "20 kHz, 10-bit Six-Step Open-Loop V/f Commutation (Precharge, Alignment & Slew)",
+      "Adaptive Mapping (26–36 °C to 20–100% Speed, EMA Filter, Presence Hold)",
+      "Embedded HTTP Web Dashboard (Manual, Adaptive & Reserved Adaptive+ UI)",
+      "NVS Flash Settings Persistence & Serial Diagnostic Console"
+    ],
+    technologies: [
+      "3-Phase BLDC Inverter",
+      "ESP32-WROOM-32",
+      "IR2104 / IRFZ44N",
+      "EasyEDA Custom PCB",
+      "LD2420 + SHT30",
+      "20 kHz V/f Drive"
+    ],
+    features: [
+      "Two-PCB hardware split isolating three-phase motor switching from ESP32 control and sensor buses.",
+      "Manual mode and Adaptive mode combining filtered SHT30 room temperature with LD2420 human-presence state.",
+      "Startup sensor-health diagnostics and mode indication via 16-LED WS2812B ring (red fault alert) and buzzer.",
+      "Browser-based Wi-Fi dashboard displaying live six-step phase state, temperature, humidity, and radar range cutoff."
+    ],
+    validated: [
+      "Both custom single-sided controller and driver PCBs designed in EasyEDA, etched, assembled, and bench-tested.",
+      "Continuous, stable open-loop six-step V/f motor rotation and variable-speed control demonstrated (12 V DC, up to 2 A).",
+      "Adaptive mode verified driving the BLDC motor from live SHT30 temperature and LD2420 presence readings.",
+      "LM339 BEMF comparator outputs tested passively; WS2812B mode and startup fault LED alerts verified."
+    ],
+    pendingValidation: [
+      "Closed-loop BEMF zero-crossing handover and rotor synchronization remain disabled/pending full hardware validation.",
+      "Tachometer RPM measurement and controlled fixed-vs-adaptive energy-consumption benchmarks are pending.",
+      "Adaptive+ mode is reserved in firmware/UI; ACS712 and ZMPT101B sensing headers are unpopulated in Round 3."
+    ],
+    contribution:
+      "Designed both custom single-sided controller and three-phase driver schematics and PCB layouts in EasyEDA, fabricated and assembled the boards, wired the gate-drive and sensor hardware, and collaborated on ESP32 firmware bring-up and Round 3 bench testing.",
+    github: "https://github.com/Ramakrishna07072005/atomquest-2026-bldc-controller",
+    demo: "",
+    documentation: "",
+    schematicUrl: ""
+  },
+  {
     id: "iris-robot",
     featured: true,
     title: "IRIS – Intelligent Robot with Integrated Sensors",
-    subtitle: "Autonomous Indoor Interactive & Document Delivery Robotic Platform",
+    subtitle: "Indoor Corridor Document-Delivery & Greeting Mobile Robot Prototype",
     category: "Robotics",
     year: "2024 – Present",
-    status: "Active Prototype",
+    status: "Prototype Showcased • Validation Ongoing",
     image: "./projects/iris/iris-main.jpg",
     gallery: [
       "./projects/iris/iris-main.jpg",
+      "./projects/iris/iris-robot-front.jpg",
+      "./projects/iris/iris-controller-pcb.jpg",
+      "./projects/iris/iris-motor-drivers.jpg",
+      "./projects/iris/iris-hardware-bay.jpg",
+      "./projects/iris/iris-battery-chain.jpg",
+      "./projects/iris/iris-servo-pcb.jpg",
+      "./projects/iris/iris-architecture.svg",
       "./projects/iris/iris-power-driver.svg"
     ],
     shortDescription:
-      "Autonomous indoor robot designed for human interaction and lightweight document delivery, featuring dual-tier compute (Intel i7 + Arduino Mega) and custom ~10A discrete MOSFET power stages.",
+      "Indoor mobile robot designed for lightweight document delivery and greeting, integrating an Intel Core i3 host, Arduino Mega real-time control, custom IRF3205/IR2104 motor driver, and 12.6V 36Ah Li-ion battery pack.",
     description:
-      "IRIS (Intelligent Robot with Integrated Sensors) is a full-scale indoor autonomous robotic platform engineered for college environment human interaction and lightweight document logistics. The architecture utilizes a dual-tier processing topology: an Intel i7 onboard host handles high-level vision, voice interaction, and system telemetry, while an Arduino Mega manages real-time motion control, sensor acquisition, and actuation. Powered by a custom-built 12.6V 36Ah Li-ion battery pack repurposed from recovered cells.",
+      "IRIS (Intelligent Robot with Integrated Sensors) is an indoor single-floor robotic platform engineered to receive predefined destinations through a web pinned-map UI, carry lightweight documents through corridors, stop for nearby obstacles, and greet recipients via LCD and speaker. It employs a custom non-ROS dual-tier compute architecture pairing an Intel Core i3 motherboard with an Arduino Mega 2560, driving rubber wheels through a chain-transmission differential drive and powered by a custom 12.6V 36Ah lithium-ion pack built from recovered laptop 18650 cells.",
     hardware: [
-      "Intel i7 Onboard Compute Host",
-      "Arduino Mega 2560 (Real-Time Subsystem)",
-      "Custom IRF3205 H-Bridge Motor Driver (~10A Continuous)",
-      "IR2104 Half-Bridge Gate Drivers",
-      "12.6V 36Ah Custom Li-Ion Pack (Recovered Laptop Cells)",
-      "Ultrasonic HC-SR04 Obstacle Sensors Array",
-      "Webcam for Computer Vision",
-      "Servo-Actuated Head & Articulated Arms",
-      "Character LCD & RGB Expressive Indicators",
-      "Onboard Audio / Speaker Module"
+      "Intel Core i3 Motherboard (Onboard High-Level Host)",
+      "Arduino Mega 2560 (Low-Level Actuation & Sensor Control)",
+      "Custom IRF3205 MOSFET & IR2104 Gate-Driver H-Bridge (~10A Resume Spec)",
+      "12.6V 36Ah Custom Li-Ion Pack (Repurposed Recovered Laptop 18650 Cells)",
+      "4x Ultrasonic Sensors (Front-Left, Front-Right, Rear-Left, Rear-Right)",
+      "MPU6050 IMU (Accelerometer & Gyroscope)",
+      "USB Webcam, Character LCD, Speaker & RGB Eye Indicators",
+      "Servo-Actuated Head/Arms & Chain-Driven Differential Drive Motors"
     ],
     software: [
-      "Embedded C / Arduino IDE",
-      "Differential Drive Kinematics Firmware",
-      "Real-Time Ultrasonic Distance Sampling & Obstacle Avoidance",
-      "Interactive Audio & Voice Command Interface",
-      "Web-Based Telemetry & Operator Dashboard"
+      "Embedded C / Arduino IDE (Motor Drive & Sensor Interfacing)",
+      "Custom Non-ROS Control Architecture & Web Pinned-Map UI",
+      "~15 cm Ultrasonic Emergency Obstacle Braking Layer",
+      "OpenCV Camera Processing & Voice Greeting Integration (Under Validation)"
     ],
     technologies: [
-      "Differential Drive",
-      "Discrete MOSFET Power Stage",
-      "Ultrasonic Collision Avoidance",
-      "Dual-Tier Architecture",
-      "Battery Pack Engineering"
+      "Chain Differential Drive",
+      "Intel Core i3 + Mega",
+      "IRF3205 / IR2104 Driver",
+      "12.6V 36Ah Li-Ion Pack",
+      "Non-ROS Control"
     ],
     features: [
-      "Dual-tier computing separating real-time low-latency motor control from high-level computer vision and audio.",
-      "Custom discrete motor driver capable of handling ~10A continuous stall/drive current for high-torque differential drive motors.",
-      "Custom 12.6V 36Ah lithium-ion battery system assembled by testing, matching, and spot-welding recovered 18650 cells.",
-      "Obstacle detection and dynamic corridor navigation using an array of ultrasonic transducers.",
-      "Expressive mechanical feedback with servo-driven head pan/tilt, robotic arms, LCD status monitor, and RGB eye indicators."
+      "Dual-tier compute architecture separating web UI, camera, and audio tasks (Intel Core i3) from Arduino Mega hardware control.",
+      "Differential drive with rubber wheels and chain transmission tailored for single-floor indoor corridors (day and night use).",
+      "Four-corner ultrasonic monitoring layer designed to trigger emergency braking at approximately 15 cm obstacle distance.",
+      "Human-facing interaction combining destination LCD display, voice speaker greetings, RGB eye lighting, and servo head/arms."
+    ],
+    validated: [
+      "Physical IRIS mobile robot platform built and demonstrated at university technical exhibitions and academic showcases.",
+      "Custom discrete IRF3205/IR2104 differential motor driver fabricated (stated ~10A continuous in resume; formal test log pending).",
+      "Custom 12.6V 36Ah Li-ion battery pack assembled from sorted, repurposed laptop cells with manual plug-in charging."
+    ],
+    pendingValidation: [
+      "Full autonomous corridor navigation and reliable arrival from web-selected destinations remain under validation.",
+      "Four-corner ~15 cm ultrasonic braking repeatability, OpenCV lighting stability, LCD/speaker arrival cues, and battery runtime require verification.",
+      "Safety note: current design lacks a physical emergency-stop (E-stop) button and requires low-speed controlled indoor trials."
     ],
     contribution:
-      "Engineered the complete electrical architecture, designed and soldered the ~10A discrete IRF3205/IR2104 motor driver board, assembled and balanced the 12.6V 36Ah lithium-ion battery pack, and programmed the real-time Arduino Mega motion control firmware.",
+      "Engineered the electrical architecture, designed and soldered the custom IRF3205/IR2104 motor driver board, tested and assembled the 12.6V 36Ah repurposed Li-ion battery pack, integrated the sensor/actuator subsystems, and wrote Arduino Mega control firmware.",
     github: "https://github.com/Ramakrishna07072005/iris-robot",
     demo: "",
     documentation: "",
     schematicUrl: ""
   },
   {
-    id: "bldc-motor-controller",
-    featured: true,
-    title: "Custom 3-Phase BLDC Motor Controller",
-    subtitle: "Discrete Power Stage with IR2104 Gate Drivers & IRF3205 MOSFETs",
-    category: "Motor Control",
-    year: "2025",
-    status: "Fabricated & Tested",
-    image: "./projects/bldc-controller/bldc-controller.jpg",
-    gallery: [
-      "./projects/bldc-controller/bldc-controller.jpg"
-    ],
-    shortDescription:
-      "Engineered a discrete 3-phase Brushless DC (BLDC) inverter board utilizing IR2104 high/low side gate drivers and IRF3205 power MOSFETs on a custom 2-layer PCB.",
-    description:
-      "A hardware project focused on high-current brushless DC motor commutation and power stage design. The board implements a full 3-phase bridge (6 MOSFETs) driven by three dedicated IR2104 gate drivers with bootstrap high-side biasing. Designed to explore trapezoidal 6-step commutation, gate drive propagation delays, dead-time management, and thermal dissipation in high-current motor control systems.",
-    hardware: [
-      "6x IRF3205 N-Channel Power MOSFETs (55V, 110A rating)",
-      "3x IR2104 Half-Bridge Gate Driver ICs",
-      "Bootstrap Capacitors & Fast Recovery Diodes (UF4007)",
-      "Low-side Current Shunt Resistors for Current Sensing",
-      "Custom 2-Layer SMD/Through-Hole Hybrid PCB",
-      "Screw Terminals for 3-Phase Stator Windings (U, V, W)"
-    ],
-    software: [
-      "Embedded C Commutation State Machine",
-      "Dead-Time Protection Timing",
-      "Complementary PWM Generation",
-      "Current Limit Threshold Monitoring"
-    ],
-    technologies: [
-      "3-Phase Inverter",
-      "IR2104 Gate Drivers",
-      "Power Electronics",
-      "EasyEDA / KiCad",
-      "PCB Layout & Thermal Design"
-    ],
-    features: [
-      "Dedicated high-voltage and high-speed half-bridge gate drivers with integrated dead-time control.",
-      "Bootstrap circuit implementation ensuring reliable continuous conduction of high-side N-channel MOSFETs.",
-      "Optimized PCB layout minimizing parasitic inductance in high-current switching loops to suppress Vds overshoot.",
-      "Provision for Hall-effect sensor feedback as well as sensorless back-EMF zero-crossing detection."
-    ],
-    contribution:
-      "Designed the schematic and PCB layout in EasyEDA/KiCad, calculated bootstrap capacitor ratings and gate resistor damping values, etched/fabricated the prototype board, and experimentally validated switching waveforms using a digital oscilloscope.",
-    github: "https://github.com/Ramakrishna07072005/bldc-motor-controller",
-    demo: "",
-    documentation: "",
-    schematicUrl: ""
-  },
-  {
-    id: "esp32-c3-bldc-driver",
-    featured: true,
-    title: "ESP32-C3 BLDC Driver / Motor Control",
-    subtitle: "Compact Wireless Motor Driver Board with RISC-V Architecture",
-    category: "Motor Control",
-    year: "2025",
-    status: "Prototyping & Testing",
-    image: "./projects/esp32-bldc/esp32-bldc.jpg",
-    gallery: [
-      "./projects/esp32-bldc/esp32-bldc.jpg"
-    ],
-    shortDescription:
-      "Modern compact BLDC motor driver powered by the ESP32-C3 RISC-V SoC, integrating Wi-Fi/BLE telemetry, PWM motor control, and on-board DC-DC buck regulation.",
-    description:
-      "This project integrates the single-core 32-bit RISC-V ESP32-C3 microcontroller with a dedicated 3-phase motor driver stage. It enables wireless velocity profiling, real-time current telemetry over Wi-Fi/BLE, and compact power delivery for precision small-to-medium BLDC motors used in robotics actuators.",
-    hardware: [
-      "ESP32-C3 RISC-V 32-bit Microcontroller SoC",
-      "3-Phase MOSFET Inverter Bridge",
-      "Onboard Synchronous DC-DC Buck Converter (12V to 3.3V)",
-      "SMD Passives & Compact Form Factor PCB",
-      "Phase Voltage Feedback Resistor Dividers"
-    ],
-    software: [
-      "ESP-IDF / Arduino Framework (Embedded C)",
-      "ESP32 MCPWM / LEDC Peripheral Configuration",
-      "WebSockets / BLE Telemetry for RPM & Current",
-      "PID Closed-Loop Velocity Controller"
-    ],
-    technologies: [
-      "ESP32-C3 (RISC-V)",
-      "Wi-Fi / BLE Telemetry",
-      "SMD PCB Design",
-      "DC-DC Buck Regulation",
-      "Motor Control Algorithms"
-    ],
-    features: [
-      "Harnesses the RISC-V ESP32-C3 core for both deterministic PWM motor generation and wireless connectivity.",
-      "Onboard DC-DC buck stage provides efficient logic power directly from the 12V motor battery bus.",
-      "Ultra-compact 2-layer SMD PCB footprint suitable for integration directly behind robot actuators.",
-      "Wireless speed control and live diagnostic telemetry dashboard accessible from mobile or browser."
-    ],
-    contribution:
-      "Designed the schematic, routed the compact 2-layer SMD board, programmed the PWM generation and communication firmware, and characterized switching efficiency under load.",
-    github: "https://github.com/Ramakrishna07072005/esp32-c3-bldc-driver",
-    demo: "",
-    documentation: "",
-    schematicUrl: ""
-  },
-  {
-    id: "fire-fighting-robot",
+    id: "human-following-robot",
     featured: false,
-    title: "Autonomous Fire-Fighting Robot",
-    subtitle: "Flame Sensing Array with Automated Relay-Driven Pump Actuation",
+    title: "Autonomous Human-Following Robot",
+    subtitle: "Arduino Uno 4WD Target Follower with Ultrasonic & Dual IR Sensors",
     category: "Robotics",
     year: "2024",
     status: "Completed",
-    image: "./projects/fire-fighting/fire-fighting.svg",
+    image: "./projects/human-follower/human-follower-main.jpg",
     gallery: [
-      "./projects/fire-fighting/fire-fighting.svg"
+      "./projects/human-follower/human-follower-main.jpg",
+      "./projects/human-follower/human-follower-front.jpg",
+      "./projects/human-follower/human-follower-chassis.jpg",
+      "./projects/human-follower/human-follower-tracking.jpg",
+      "./projects/human-follower/human-follower.svg"
     ],
     shortDescription:
-      "Autonomous safety robot that scans indoor environments for open flames using an infrared sensor array and automatically navigates to extinguish the fire via a water pump.",
+      "4-wheel Arduino Uno robot that tracks and follows a person or hand using a front ultrasonic distance sensor paired with left and right IR proximity sensors and four BO motors.",
     description:
-      "An autonomous mobile robot designed for rapid fire detection and suppression. It uses a 3-channel optical infrared flame sensor array to triangulate flame sources, navigates towards the target using an Arduino microcontroller, and actuates a high-pressure DC water pump via an optocoupler-isolated relay module.",
+      "Built a compact 4WD human-following mobile robot controlled by an Arduino Uno. A front-mounted ultrasonic sensor measures forward target distance to maintain a safe following range, while left and right infrared (IR) sensors detect lateral movement to steer the four BO geared motors toward the person.",
     hardware: [
-      "Arduino Microcontroller",
-      "3-Channel Infrared Flame Sensor Array",
-      "L298N / Discrete Motor Driver",
-      "5V Optocoupler-Isolated Relay Module",
-      "Submersible DC Water Pump & Nozzle",
-      "Chassis with High-Torque Geared DC Motors",
-      "Independent 7.4V Li-Ion Power Source"
+      "1x Arduino Uno Microcontroller",
+      "1x Ultrasonic Distance Sensor",
+      "2x Infrared (IR) Proximity Sensors (Left & Right)",
+      "4x BO Geared DC Motors with Wheels",
+      "Motor Driver Board & 2-Cell 18650 Li-Ion Battery Holder"
     ],
     software: [
-      "Embedded C (Arduino)",
-      "Sensor Threshold Triangulation Algorithm",
-      "State Machine for Search, Target, and Extinguish Modes"
+      "Embedded C (Arduino IDE)",
+      "Ultrasonic Distance Band Following & Stop Logic",
+      "Left/Right IR Differential Steering Control"
     ],
     technologies: [
-      "IR Flame Sensing",
-      "Automated Suppression",
-      "Relay Isolation",
-      "Robotic Locomotion"
+      "Arduino Uno",
+      "Ultrasonic + Dual IR",
+      "4x BO Motors",
+      "Target Following"
     ],
     features: [
-      "Multi-directional infrared flame detection to detect fire presence and heading.",
-      "Safe optocoupler isolation preventing inductive back-EMF from pump motor from resetting the microcontroller.",
-      "Automatic shut-off logic once the flame sensor readings return to safe background levels."
+      "Front ultrasonic sensing maintains forward following distance and halts when the target stops.",
+      "Dual side-mounted IR sensors detect left and right shifts for responsive differential turning.",
+      "Compact 4-wheel BO-motor chassis powered by dual rechargeable 18650 Li-ion cells."
+    ],
+    validated: [
+      "Demonstrated live hand/target tracking, forward following, and left/right turning across indoor floor tests."
     ],
     contribution:
-      "Designed the complete electrical circuit, constructed the chassis and fluid nozzle bracket, and programmed the search and extinguishing control algorithms.",
-    github: "https://github.com/Ramakrishna07072005/fire-fighting-robot",
+      "Assembled the 4WD BO-motor chassis, mounted and wired the Arduino Uno, ultrasonic sensor, dual IR sensors, motor driver, and 18650 power stage, and wrote the tracking control firmware.",
+    github: "https://github.com/Ramakrishna07072005/human-following-robot",
     demo: "",
     documentation: "",
     schematicUrl: ""
@@ -232,8 +205,8 @@ export const projects = [
   {
     id: "smart-home-automation",
     featured: false,
-    title: "ESP32 Smart Home Automation System",
-    subtitle: "Wi-Fi Controlled Appliance Switching with Manual & Cloud Override",
+    title: "Smart Home Automation using ESP32",
+    subtitle: "Wi-Fi Appliance Switching with Manual & Automated Control",
     category: "IoT & Embedded",
     year: "2024",
     status: "Completed",
@@ -242,37 +215,96 @@ export const projects = [
       "./projects/home-automation/home-automation.svg"
     ],
     shortDescription:
-      "Wi-Fi-based appliance control system using ESP32 with dual-mode manual physical switch feedback and web/mobile dashboard synchronization.",
+      "Wi-Fi-based domestic appliance control system built on ESP32 supporting mobile-based manual and automated switching.",
     description:
-      "Developed an IoT-enabled smart home automation controller utilizing the ESP32 microcontroller. The system interfaces with 230V AC home appliances via relay channels and features synchronized physical switch inputs, allowing appliances to be controlled both physically from wall switches and remotely via a web interface.",
+      "Developed a Wi-Fi-enabled home appliance control system powered by the ESP32 microcontroller. The controller interfaces domestic lighting and fan loads through isolated relay channels, enabling both manual mobile control and automated switching routines over the local network.",
     hardware: [
-      "ESP32 Dual-Core Wi-Fi/BLE Microcontroller",
-      "Multi-Channel Optoisolated Relay Board",
-      "Hi-Link AC-DC Step-Down Power Supply Module (230V AC to 5V DC)",
-      "Physical Toggle Switch Sensor Matrix",
-      "Transient Voltage Suppression (Snubber Circuits)"
+      "ESP32 Wi-Fi Microcontroller",
+      "Multi-Channel Optoisolated Relay Module",
+      "AC-to-DC Logic Power Supply",
+      "Physical Switch Interface & Load Terminals"
     ],
     software: [
       "Embedded C / Arduino Framework",
-      "Asynchronous Web Server (ESPAsyncWebServer)",
-      "WebSocket Real-Time State Synchronization",
-      "Fail-Safe EEPROM State Storage on Power Loss"
+      "ESP32 Wi-Fi Connectivity & Web/Mobile Control Server",
+      "Manual Override & Automated Switching Logic"
     ],
     technologies: [
       "ESP32 Wi-Fi",
-      "AC Mains Switching",
-      "WebSockets",
-      "Optoisolation",
-      "IoT Architecture"
+      "Relay Interfacing",
+      "Mobile Web Control",
+      "IoT Automation"
     ],
     features: [
-      "Dual-control architecture preserving standard physical wall toggle functionality while allowing remote overrides.",
-      "Live bi-directional status updates across all connected mobile dashboards using WebSockets.",
-      "Persistent state restoration storing relay conditions in non-volatile flash upon power interruption."
+      "Dual-mode control combining physical manual switches with Wi-Fi mobile remote toggling.",
+      "Optoisolated relay actuation separating low-voltage ESP32 GPIOs from AC appliance loads.",
+      "Configurable automated switching support for routine domestic loads."
     ],
     contribution:
-      "Engineered the mains safety layout, assembled the enclosure, integrated transient snubbers for inductive fan loads, and developed the web dashboard and ESP32 firmware.",
+      "Assembled the relay switching hardware, integrated the ESP32 control stage, and built the Wi-Fi manual and automated switching firmware.",
     github: "https://github.com/Ramakrishna07072005/esp32-home-automation",
+    demo: "",
+    documentation: "",
+    schematicUrl: ""
+  },
+  {
+    id: "automatic-headlight-controller",
+    featured: false,
+    title: "Automatic Headlight Controller (Auto Dipper)",
+    subtitle: "Arduino Uno Anti-Glare High-to-Low Beam Switching System",
+    category: "IoT & Embedded",
+    year: "2026",
+    status: "Bench Prototype Tested",
+    image: "./projects/headlight-controller/headlight-main.jpg",
+    gallery: [
+      "./projects/headlight-controller/headlight-main.jpg",
+      "./projects/headlight-controller/headlight-hardware.jpg",
+      "./projects/headlight-controller/headlight-high-beam.jpg",
+      "./projects/headlight-controller/headlight-low-beam.jpg",
+      "./projects/headlight-controller/headlight-serial-low.jpg",
+      "./projects/headlight-controller/headlight-serial-high.jpg",
+      "./projects/headlight-controller/headlight-architecture.svg"
+    ],
+    shortDescription:
+      "Arduino Uno anti-glare headlight controller that monitors oncoming light via a 4-channel LDR array and automatically dips from high beam to low beam to avoid dazzling opposite drivers.",
+    description:
+      "Built a benchtop automatic headlight dipper prototype designed to reduce nighttime glare for oncoming drivers. Four front-facing LDR (Light Dependent Resistor) sensors continuously sample ambient and oncoming headlight intensity through the Arduino Uno ADC. When High Mode is enabled via the physical toggle switch and oncoming glare exceeds the detection threshold, the controller automatically switches the output driver stage from high beam to low beam and logs live state transitions over USB Serial.",
+    hardware: [
+      "1x Arduino Uno Microcontroller",
+      "4x LDR (Light Dependent Resistor) Sensors (LDR1–LDR4 Array)",
+      "4-Channel Discrete Perfboard Driver Stage (Switching Transistors)",
+      "1x Manual Mode Toggle Switch",
+      "4x Status Indicator LEDs (2x Red, 2x Blue) for High/Low Beam Simulation"
+    ],
+    software: [
+      "Embedded C / Arduino IDE (AUTOMATIC_HEADLIGHT_DIPPER.ino)",
+      "4-Channel Analog LDR Sampling & Vehicle-Glare Thresholding",
+      "High-Beam / Low-Beam Automatic Dipping State Logic",
+      "USB Serial Telemetry (LDR Readings, Mode & Beam State)"
+    ],
+    technologies: [
+      "Arduino Uno",
+      "4x LDR Array",
+      "Auto High/Low Beam",
+      "Glare Mitigation",
+      "Perfboard Prototyping"
+    ],
+    features: [
+      "Multi-sensor 4-channel LDR array monitors oncoming light across a wider front zone than a single sensor.",
+      "Automatically dips from high beam to low beam when oncoming vehicle glare is detected.",
+      "Manual toggle switch controls High Mode enable, with discrete 4-channel output driver leads provisioned on the perfboard.",
+      "Live Serial Monitor telemetry reporting raw LDR1–LDR4 ADC counts, operating mode, vehicle detection, and beam state."
+    ],
+    validated: [
+      "Demonstrated on bench with LED beam indicators: High Beam active under baseline light (LDR1–LDR4 ~455–544 -> NO VEHICLE -> HIGH BEAM).",
+      "Demonstrated automatic Low Beam dip when illuminated by an oncoming light source (LDR1–LDR4 ~720–901 -> VEHICLE DETECTED -> LOW BEAM)."
+    ],
+    pendingValidation: [
+      "Tested on bench with indicator LEDs and USB power; integration with full automotive 12 V headlamp loads, relay/MOSFET thermal sizing, hysteresis tuning, and weatherproof housing remains pending."
+    ],
+    contribution:
+      "Built the 4-LDR sensing array, soldered the 4-channel discrete perfboard driver and LED indicator board, wired the mode toggle switch to the Arduino Uno, wrote the auto-dipper firmware, and verified both beam states over Serial Monitor.",
+    github: "https://github.com/Ramakrishna07072005/automatic-headlight-controller",
     demo: "",
     documentation: "",
     schematicUrl: ""
@@ -280,48 +312,51 @@ export const projects = [
   {
     id: "diy-digital-multimeter",
     featured: false,
-    title: "DIY Graphic Digital Multimeter",
-    subtitle: "Arduino-Based Instrument with GLCD Voltage, Resistance & Continuity",
+    title: "DIY Digital Multimeter",
+    subtitle: "Arduino Uno Bench Instrument with Graphic LCD (GLCD)",
     category: "IoT & Embedded",
     year: "2023",
     status: "Completed",
-    image: "./projects/multimeter/multimeter.svg",
+    image: "./projects/multimeter/multimeter-main.jpg",
     gallery: [
+      "./projects/multimeter/multimeter-main.jpg",
+      "./projects/multimeter/multimeter-rig.jpg",
+      "./projects/multimeter/multimeter-voltage.jpg",
+      "./projects/multimeter/multimeter-resistance.jpg",
+      "./projects/multimeter/multimeter-diode.jpg",
       "./projects/multimeter/multimeter.svg"
     ],
     shortDescription:
-      "Custom test bench instrument built using Arduino with a Graphic LCD (GLCD) for measuring DC voltages, resistances across multiple ranges, and instant audio continuity.",
+      "Arduino Uno-based digital multimeter with a Graphic LCD (GLCD) interface for measuring DC voltage, resistance, diode forward voltage, and circuit continuity.",
     description:
-      "Engineered a standalone bench digital multimeter utilizing an Arduino microcontroller's internal 10-bit analog-to-digital converter (ADC) and external precision resistor divider networks. Measured parameters are displayed on a 128x64 Graphic LCD with graphical bargraphs and audio buzzer feedback for short-circuit continuity checks.",
+      "Designed and built a standalone Arduino Uno-based digital multimeter utilizing the microcontroller's analog-to-digital converter (ADC) alongside calibrated resistor-divider input conditioning networks. Real-time measurements for DC voltage, resistance, diode forward-voltage drop (Vf), and continuity are rendered on a Graphic LCD (GLCD).",
     hardware: [
-      "ATmega328P / Arduino Microcontroller",
-      "128x64 Graphic LCD (ST7920 / KS0108 interface)",
-      "Precision 1% Tolerance Metal Film Resistor Networks",
-      "Zener Diode Overvoltage Clamp Protection (5.1V)",
-      "Active Buzzer for Low-Resistance Continuity Alert",
-      "Rotary Range Selector Switch"
+      "Arduino Uno (ATmega328P Microcontroller)",
+      "128x64 Graphic LCD (GLCD)",
+      "Resistor Divider & Input Protection Network",
+      "Test Probe & Alligator Clip Leads + Continuity Buzzer"
     ],
     software: [
-      "Embedded C (Arduino)",
-      "Oversampling & Rolling Average ADC Noise Filter",
-      "GLCD Bitmap & Graphical Bar Rendering",
-      "Voltage Divider Auto-Ranging Calibration Math"
+      "Embedded C (Arduino IDE)",
+      "ADC Sampling & Voltage/Resistance/Diode Vf Conversion Math",
+      "GLCD Readout Rendering & Continuity Alert Logic"
     ],
     technologies: [
-      "Analog Signal Conditioning",
-      "ADC Oversampling",
-      "Graphic LCD Interfacing",
-      "Input Protection",
+      "Arduino Uno ADC",
+      "Signal Conditioning",
+      "Graphic LCD (GLCD)",
       "Test Instrumentation"
     ],
     features: [
-      "Precision DC voltage measurement up to 50V with clamped input protection against inadvertent overvoltage.",
-      "Resistance calculation using calibrated constant-voltage divider ratios.",
-      "Fast continuity beeper triggering within milliseconds on low impedance contacts (<20 ohms).",
-      "Clean graphical visualization on 128x64 display including numeric readouts and visual range bars."
+      "DC voltage measurement using resistor-divider scaling and ADC conversion (demonstrated at 8.39 V on a 9V cell).",
+      "Unknown resistance and diode forward-voltage (Vf) measurement via calibrated reference divider networks.",
+      "Continuity test mode with real-time GLCD display output."
+    ],
+    validated: [
+      "Demonstrated live GLCD measurement modes on Arduino Uno test bench: DC Voltage (8.39 V), Resistance (950.5 Ohm), Diode Vf (0.49 V), and Continuity."
     ],
     contribution:
-      "Designed the input protection clamping circuit, routed the instrument board, calibrated the ADC conversion transfer curves, and implemented the graphical UI display routine.",
+      "Designed the resistor-divider measurement stages, wired the Arduino Uno, GLCD, and probe hardware, and wrote the measurement and display firmware.",
     github: "https://github.com/Ramakrishna07072005/diy-digital-multimeter",
     demo: "",
     documentation: "",
@@ -331,7 +366,7 @@ export const projects = [
     id: "dc-home-backup",
     featured: false,
     title: "DC Home – 12V Backup Power System",
-    subtitle: "Direct DC Distribution with Automatic / Manual Transfer Switching",
+    subtitle: "Direct 12V DC Distribution with Automatic / Manual Switching",
     category: "Power Electronics",
     year: "2023 – Present",
     status: "In Daily Operation",
@@ -340,35 +375,32 @@ export const projects = [
       "./projects/dc-home/dc-home.svg"
     ],
     shortDescription:
-      "12V DC rechargeable backup power distribution system designed for essential home lighting and DC ventilation fans with automatic changeover and battery protection.",
+      "12V rechargeable DC backup power system for essential home LED lighting and DC fans featuring automatic/manual changeover switching.",
     description:
-      "A high-efficiency domestic emergency power system that circumvents the ~15-20% inverter conversion losses of typical AC inverters by powering essential LED lights and high-efficiency brushless DC fans directly from a dedicated 12V DC storage bus. Features automatic line-voltage sensing, relay transfer switching, and low-voltage cutoff to safeguard battery longevity.",
+      "Designed and maintained a 12V DC rechargeable domestic backup power system serving essential household LED lights and DC fans directly from battery storage. Bypassing conventional AC inverter conversion stages eliminates DC-to-AC-to-DC losses while supporting both automatic and manual power changeover.",
     hardware: [
-      "12V Lead-Acid / Li-Ion Deep Cycle Storage Battery",
-      "Float-Charge Regulated Charger with Overcharge Cutoff",
-      "Relay-Based Automatic Transfer Switch (ATS) Circuit",
-      "Low-Voltage Disconnect (LVD) Comparator Protection Circuit",
-      "High-Efficiency 12V LED Luminaires & DC Ceiling Fans",
-      "Individual DC Fusing & Distribution Fuse Block"
+      "12V Rechargeable Storage Battery",
+      "Regulated Battery Charging & Cutoff Stage",
+      "Automatic / Manual Changeover Switching Circuit",
+      "12V DC LED Lighting & DC Fan Loads",
+      "Branch DC Fuses & Distribution Wiring"
     ],
     software: [
-      "Hardware-based Comparator & Voltage Sensing Logic",
-      "Voltmeter / Ammeter Telemetry Display Panel"
+      "Hardware Voltage Sensing & Switching Logic"
     ],
     technologies: [
-      "Power Distribution",
-      "Battery Management",
-      "Loss Reduction",
-      "Automatic Changeover",
-      "DC Microgrid"
+      "12V DC Distribution",
+      "Power Switching",
+      "Battery Backup",
+      "Loss Reduction"
     ],
     features: [
-      "Eliminates DC-to-AC-to-DC conversion losses, increasing operating runtime by over 25% on identical battery capacities.",
-      "Zero-latency relay changeover ensuring lights remain illuminated during utility grid dropouts.",
-      "Integrated low-voltage disconnect circuit preventing deep battery discharge below critical thresholds."
+      "Direct 12V DC load distribution avoiding double-conversion inverter losses on lighting and fans.",
+      "Supports both automatic grid-loss changeover and manual override switching.",
+      "Continuously maintained in practical daily domestic operation for essential backup loads."
     ],
     contribution:
-      "Engineered the load calculation, built the changeover comparator circuit, wired the dedicated 12V domestic conduit distribution, and continuously maintains system battery health.",
+      "Planned the load distribution, built the automatic/manual changeover switching setup, wired the 12V domestic lighting/fan circuits, and maintains the system.",
     github: "https://github.com/Ramakrishna07072005/dc-home-power-system",
     demo: "",
     documentation: "",
@@ -378,8 +410,8 @@ export const projects = [
 
 export const projectCategories = [
   "All",
-  "Robotics",
   "Motor Control",
+  "Robotics",
   "IoT & Embedded",
   "Power Electronics"
 ];

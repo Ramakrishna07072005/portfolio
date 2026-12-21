@@ -18,6 +18,7 @@ const iconMap = {
   Terminal,
   Code,
   Activity,
+  Sliders,
 };
 
 export default function Skills() {
@@ -85,7 +86,7 @@ export default function Skills() {
               {/* Category Footer Indicator */}
               <div className="pt-3 border-t border-carbon-850 text-[11px] font-mono text-carbon-400 flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5 text-signal-emerald" />
-                <span>Verified in active projects &amp; lab work</span>
+                <span>{category.footerNote || 'Applied in hardware builds, coursework & lab work'}</span>
               </div>
             </div>
           );

@@ -36,7 +36,7 @@ export default function Projects() {
             Featured Engineering Projects
           </h2>
           <p className="text-sm sm:text-base text-carbon-400 max-w-2xl font-mono">
-            Full-stack hardware systems: autonomous robotics, discrete motor drivers, and embedded IoT controllers.
+            Hardware systems spanning adaptive BLDC motor control, indoor robotics, embedded IoT, and DC power — with tested status clearly separated from pending validation.
           </p>
         </div>
 

@@ -2,21 +2,21 @@
  * =============================================================================
  * EDUCATION & EXPERIENCE TIMELINE DATA
  * =============================================================================
- * Authenticated directly from resume.
+ * Grounded in Notion profile & latest resume details.
  */
 
 export const education = [
   {
     degree: "M.Tech — VLSI and Embedded Systems",
-    institution: "Pondicherry Technological University (PTU), Puducherry",
-    period: "Aug 2026 – Present",
-    status: "Currently Pursuing",
+    institution: "Puducherry Technological University (PTU), Puducherry",
+    period: "Aug 2026 – Expected 2028",
+    status: "First Year (Pursuing)",
     description:
-      "Advanced postgraduate specialization focusing on VLSI system design, digital IC design, embedded system architectures, real-time hardware-software co-design, and high-performance electronic hardware.",
+      "Postgraduate specialization in VLSI system design, Verilog digital logic, embedded architectures, power electronics, and hardware-software integration.",
     highlights: [
-      "Specialization in VLSI design & Embedded Hardware architectures",
-      "Rigorous laboratory focus on semiconductor concepts and microelectronic systems",
-      "Hands-on research in power-efficient motor control and robotic control topologies"
+      "First-year M.Tech scholar (2026 – 2028 cohort)",
+      "Coursework in Verilog HDL & digital simulation (Xilinx ISE 14.7)",
+      "Applied engineering work on adaptive BLDC motor control (AtomQUEST 2026)"
     ]
   },
   {
@@ -24,13 +24,13 @@ export const education = [
     institution: "Achariya College of Engineering and Technology, Puducherry",
     period: "Aug 2022 – May 2026",
     status: "First Class with Distinction",
-    score: "CGPA: 8.46 / 10",
+    score: "CGPA: 8.46 / 10 • Merit Rank: 9th",
     description:
-      "Comprehensive undergraduate foundation in electronic circuits, signal processing, microcontroller architectures, communication theory, power electronics, and embedded systems.",
+      "Undergraduate foundation across analog/digital electronics, microcontrollers, communication theory, power electronics, and embedded hardware prototyping.",
     highlights: [
-      "Graduated First Class with 8.46 CGPA",
-      "Conducted campus workshops on PCB Design and Electronics Fundamentals",
-      "Led design and engineering of multiple robotics prototypes including IRIS"
+      "Graduated First Class with Distinction (8.46 / 10 CGPA, 9th merit rank out of 100)",
+      "Conducted campus workshops on PCB design/etching and electronics fundamentals",
+      "Led electrical & hardware build of the IRIS robotic platform"
     ]
   },
   {
@@ -38,14 +38,14 @@ export const education = [
     institution: "Sri Ramakrishna Matric Higher Secondary School",
     period: "Completed May 2022",
     score: "CGPA: 7.5 / 10",
-    description: "Core academic foundation in Mathematics, Physics, and Chemistry."
+    description: "Higher secondary academic foundation in Mathematics, Physics, and Chemistry."
   },
   {
     degree: "Secondary School Leaving Certificate (SSLC)",
     institution: "State Board Examination",
     period: "Completed Apr 2020",
-    score: "CGPA: 7.5 / 10",
-    description: "Foundational high school curriculum with strong mathematics and sciences focus."
+    score: "CGPA: 7.2 / 10",
+    description: "Secondary school curriculum with core focus on mathematics and sciences."
   }
 ];
 
@@ -53,29 +53,11 @@ export const experience = [
   {
     role: "R&D Intern – Defence Electronics",
     organization: "Chozha Win Technology, Puducherry",
-    period: "Apr 2026 – Present",
+    period: "Apr 2026 – Sep 2026",
     type: "Internship",
     description:
-      "Working on core hardware design and development for defence-oriented electronic systems. Directly involved in practical circuit schematic design, bench testing, hardware debugging, and reliable hardware implementation under strict environmental constraints.",
-    skills: ["Hardware Design", "Circuit Debugging", "Defence Electronics", "Bench Testing", "Prototyping"]
-  },
-  {
-    role: "Industrial Exposure – Automation & Manufacturing",
-    organization: "Rane Madras Pvt. Ltd.",
-    period: "Apr 2025",
-    type: "Industrial Training",
-    description:
-      "Gained hands-on industrial exposure to PLC-based manufacturing automation lines, sensor feedback loops, and precision automotive manufacturing processes.",
-    skills: ["PLC Automation", "Industrial Sensors", "Automotive Systems", "Factory Floor Processes"]
-  },
-  {
-    role: "IoT Engineering Intern",
-    organization: "Technology Center",
-    period: "Dec 2024 – Mar 2025",
-    type: "Internship",
-    description:
-      "Implemented hardware sensor interfacing, data telemetry acquisition, cloud logging protocols, and secure network transmission for IoT edge nodes.",
-    skills: ["Sensor Interfacing", "Data Logging", "Cloud Connectivity", "IoT Edge Nodes"]
+      "Worked in hardware design and development for defence-oriented electronic systems, contributing to circuit development, bench testing, debugging, and physical hardware implementation.",
+    skills: ["Hardware Design", "Circuit Debugging", "Defence Electronics", "Bench Testing", "Hardware Implementation"]
   },
   {
     role: "PLC & Industrial Control Systems Training",
@@ -83,16 +65,34 @@ export const experience = [
     period: "Sep 2025",
     type: "Specialized Training",
     description:
-      "Intensive hands-on training covering programmable logic controllers (PLCs), ladder logic programming, industrial actuators, and automated process control loops.",
-    skills: ["PLC Programming", "Ladder Logic", "Industrial Automation", "Control Loops"]
+      "Hands-on training in programmable logic controllers (PLCs), industrial automation concepts, and practical control-system applications.",
+    skills: ["PLC Programming", "Industrial Automation", "Control Systems"]
   },
   {
-    role: "Embedded Systems & IoT Technical Training",
+    role: "Embedded Systems & IoT Training",
     organization: "MSME Technology Centre, Kalapet, Puducherry",
     period: "Aug 2025",
     type: "Specialized Training",
     description:
-      "Hands-on technical development in microcontroller architectures, peripheral interfacing, sensor fusion, and embedded IoT firmware deployment.",
-    skills: ["Microcontrollers", "IoT Integration", "Embedded Development", "Peripherals"]
+      "Hands-on training in microcontroller architectures, IoT integration, and embedded-system development workflows.",
+    skills: ["Microcontrollers", "IoT Integration", "Embedded Systems"]
+  },
+  {
+    role: "Industrial Exposure – Automation & Manufacturing",
+    organization: "Rane Madras Pvt. Ltd.",
+    period: "Apr 2025",
+    type: "Industrial Exposure",
+    description:
+      "Practical industrial exposure to PLC-based manufacturing automation and automotive component manufacturing processes.",
+    skills: ["PLC Automation", "Automotive Manufacturing", "Industrial Processes"]
+  },
+  {
+    role: "IoT Engineering Internship",
+    organization: "",
+    period: "Dec 2024 – Mar 2025",
+    type: "Internship",
+    description:
+      "Worked on hardware sensor interfacing, data logging pipelines, and cloud connectivity for IoT-based applications.",
+    skills: ["Sensor Interfacing", "Data Logging", "Cloud Connectivity", "IoT Edge"]
   }
 ];

@@ -28,7 +28,7 @@ export default function EducationExperience() {
             Education &amp; Experience
           </h2>
           <p className="text-sm sm:text-base text-carbon-400 max-w-2xl font-mono">
-            M.Tech VLSI &amp; Embedded Systems research, B.Tech ECE, and defence R&amp;D engineering internships.
+            M.Tech VLSI &amp; Embedded Systems (PTU), B.Tech ECE (8.46 CGPA • 9th Merit Rank), and defence R&amp;D internships.
           </p>
         </div>
 
@@ -85,12 +85,19 @@ export default function EducationExperience() {
                   <p className="text-sm font-mono text-copper-400 mt-0.5">
                     {item.institution}
                   </p>
-                  {item.score && (
-                    <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-signal-emerald/10 text-signal-emerald border border-signal-emerald/20">
-                      <Award className="w-3.5 h-3.5" />
-                      <span>{item.score}</span>
-                    </div>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2 mt-2">
+                    {item.status && (
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-copper-500/10 text-copper-400 border border-copper-500/25">
+                        {item.status}
+                      </span>
+                    )}
+                    {item.score && (
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-signal-emerald/10 text-signal-emerald border border-signal-emerald/20">
+                        <Award className="w-3.5 h-3.5" />
+                        <span>{item.score}</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 <p className="text-xs sm:text-sm text-carbon-300 leading-relaxed">
@@ -134,10 +141,12 @@ export default function EducationExperience() {
                 <h3 className="text-base sm:text-lg font-bold text-white">
                   {item.role}
                 </h3>
-                <p className="text-xs sm:text-sm font-mono text-copper-400 flex items-center gap-1.5">
-                  <Building2 className="w-3.5 h-3.5" />
-                  {item.organization}
-                </p>
+                {item.organization && (
+                  <p className="text-xs sm:text-sm font-mono text-copper-400 flex items-center gap-1.5">
+                    <Building2 className="w-3.5 h-3.5" />
+                    {item.organization}
+                  </p>
+                )}
 
                 <p className="text-xs sm:text-sm text-carbon-300 leading-relaxed pt-1">
                   {item.description}

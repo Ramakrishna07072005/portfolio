@@ -9,13 +9,17 @@ import {
   Layers, 
   Calendar, 
   Activity, 
-  ChevronRight,
-  Maximize2
+  AlertTriangle,
+  Users
 } from 'lucide-react';
 import { Github } from './Icons';
 
 export default function ProjectModal({ project, onClose }) {
   const [activeImage, setActiveImage] = useState(0);
+
+  useEffect(() => {
+    setActiveImage(0);
+  }, [project]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -84,6 +88,12 @@ export default function ProjectModal({ project, onClose }) {
             {project.subtitle && (
               <p className="text-sm font-mono text-copper-400 mt-1">
                 {project.subtitle}
+              </p>
+            )}
+            {project.team && (
+              <p className="text-xs font-mono text-carbon-300 mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-carbon-850 border border-carbon-700">
+                <Users className="w-3.5 h-3.5 text-signal-cyan" />
+                <span>{project.team}</span>
               </p>
             )}
           </div>
@@ -182,6 +192,45 @@ export default function ProjectModal({ project, onClose }) {
               ))}
             </div>
           </div>
+
+          {/* Validation & Testing Status (Separates Tested Results from Pending Checks) */}
+          {(project.validated?.length > 0 || project.pendingValidation?.length > 0) && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {project.validated?.length > 0 && (
+                <div className="bg-signal-emerald/5 rounded-xl p-4 border border-signal-emerald/25 space-y-2.5">
+                  <h3 className="text-xs font-mono font-semibold uppercase text-signal-emerald tracking-wider flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4" />
+                    Demonstrated &amp; Tested
+                  </h3>
+                  <ul className="space-y-1.5">
+                    {project.validated.map((item, i) => (
+                      <li key={i} className="text-xs sm:text-sm text-carbon-200 flex items-start gap-2">
+                        <span className="text-signal-emerald font-mono mt-0.5">✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {project.pendingValidation?.length > 0 && (
+                <div className="bg-copper-500/5 rounded-xl p-4 border border-copper-500/25 space-y-2.5">
+                  <h3 className="text-xs font-mono font-semibold uppercase text-copper-400 tracking-wider flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4" />
+                    Pending Validation &amp; Boundaries
+                  </h3>
+                  <ul className="space-y-1.5">
+                    {project.pendingValidation.map((item, i) => (
+                      <li key={i} className="text-xs sm:text-sm text-carbon-300 flex items-start gap-2">
+                        <span className="text-copper-400 font-mono mt-0.5">•</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Personal Engineering Contribution */}
           {project.contribution && (

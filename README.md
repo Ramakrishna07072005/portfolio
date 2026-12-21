@@ -23,12 +23,13 @@ portfolio/
 │       └── deploy.yml              # Automatic GitHub Actions deployment workflow
 │
 ├── public/
+│   ├── certificates/               # Verified certificate JPG previews & upright PDFs
 │   ├── projects/                   # Project images and schematics
-│   │   ├── iris/                   # IRIS robot hardware photos & electrical diagrams
-│   │   ├── bldc-controller/        # Custom 3-phase BLDC controller PCB photos
-│   │   ├── esp32-bldc/             # ESP32-C3 RISC-V driver photos
-│   │   ├── fire-fighting/          # Autonomous fire-fighting robot diagrams
+│   │   ├── atomquest-bldc/         # AtomQUEST 2026 BLDC controller PCBs, dashboard & diagram
+│   │   ├── iris/                   # IRIS robot architecture & power driver diagrams
+│   │   ├── human-follower/         # Human-following bot photos & architecture SVG
 │   │   ├── home-automation/        # ESP32 smart home relay diagrams
+│   │   ├── headlight-controller/   # Automatic headlight dipper photos & architecture SVG
 │   │   ├── multimeter/             # DIY graphic digital multimeter diagrams
 │   │   └── dc-home/                # DC Home 12V backup power microgrid diagrams
 │   │

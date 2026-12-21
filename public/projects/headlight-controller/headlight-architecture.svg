@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hlbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b101d"/>
+      <stop offset="100%" stop-color="#06090f"/>
+    </linearGradient>
+    <linearGradient id="hlCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#162238"/>
+      <stop offset="100%" stop-color="#0e1726"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#hlbg)"/>
+
+  <!-- Header -->
+  <rect x="30" y="25" width="740" height="40" rx="4" fill="#10192b" stroke="#253553"/>
+  <circle cx="50" cy="45" r="5" fill="#ef4444"/>
+  <circle cx="68" cy="45" r="5" fill="#f59e0b"/>
+  <circle cx="86" cy="45" r="5" fill="#10b981"/>
+  <text x="110" y="50" fill="#cbd5e1" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600">AUTOMATIC HEADLIGHT CONTROLLER — HARDWARE ARCHITECTURE</text>
+  <text x="750" y="50" fill="#06b6d4" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="end">AUTO DIPPER</text>
+
+  <!-- 4x LDR Array -->
+  <rect x="40" y="90" width="205" height="215" rx="6" fill="url(#hlCard)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="142.5" y="120" fill="#fbbf24" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="bold" text-anchor="middle">4x LDR LIGHT ARRAY</text>
+  <text x="55" y="152" fill="#cbd5e1" font-family="sans-serif" font-size="11">• LDR1 – LDR4 Channels</text>
+  <text x="65" y="172" fill="#94a3b8" font-family="sans-serif" font-size="10">Oncoming Headlight Detection</text>
+  <text x="55" y="202" fill="#cbd5e1" font-family="sans-serif" font-size="11">• Analog Voltage Dividers</text>
+  <text x="65" y="222" fill="#94a3b8" font-family="sans-serif" font-size="10">Baseline ~455–544 (No Vehicle)</text>
+  <text x="65" y="242" fill="#94a3b8" font-family="sans-serif" font-size="10">Glare ~720–901 (Vehicle Detected)</text>
+  <text x="55" y="275" fill="#fbbf24" font-family="'JetBrains Mono', monospace" font-size="10">Multi-Point Glare Sensing</text>
+
+  <!-- Arduino Uno Core -->
+  <rect x="295" y="90" width="210" height="215" rx="6" fill="url(#hlCard)" stroke="#10b981" stroke-width="1.5"/>
+  <text x="400" y="120" fill="#34d399" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="bold" text-anchor="middle">ARDUINO UNO CORE</text>
+  <text x="310" y="152" fill="#cbd5e1" font-family="sans-serif" font-size="11">• AUTOMATIC_HEADLIGHT_DIPPER</text>
+  <text x="310" y="178" fill="#cbd5e1" font-family="sans-serif" font-size="11">• 4-Channel ADC Sampling</text>
+  <text x="310" y="204" fill="#cbd5e1" font-family="sans-serif" font-size="11">• Oncoming Glare Thresholding</text>
+  <text x="310" y="230" fill="#cbd5e1" font-family="sans-serif" font-size="11">• Serial Telemetry &amp; Diagnostics</text>
+  <text x="310" y="275" fill="#34d399" font-family="'JetBrains Mono', monospace" font-size="10">Auto High ↔ Low Dip Logic</text>
+
+  <!-- Switching Driver & Beam LEDs -->
+  <rect x="555" y="90" width="205" height="215" rx="6" fill="url(#hlCard)" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="657.5" y="120" fill="#22d3ee" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="bold" text-anchor="middle">DRIVER &amp; BEAM STAGE</text>
+  <text x="570" y="152" fill="#cbd5e1" font-family="sans-serif" font-size="11">• 4x Discrete Driver Channels</text>
+  <text x="580" y="172" fill="#94a3b8" font-family="sans-serif" font-size="10">Perfboard Switching Transistors</text>
+  <text x="570" y="202" fill="#cbd5e1" font-family="sans-serif" font-size="11">• High Beam Indicators (Red+Blue)</text>
+  <text x="570" y="226" fill="#cbd5e1" font-family="sans-serif" font-size="11">• Low Beam Indicator (Blue Only)</text>
+  <text x="570" y="250" fill="#94a3b8" font-family="sans-serif" font-size="10">Output leads for lamp loads</text>
+  <text x="570" y="275" fill="#22d3ee" font-family="'JetBrains Mono', monospace" font-size="10">Anti-Glare Beam Switching</text>
+
+  <!-- Connectors -->
+  <path d="M 245 195 L 295 195" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M 505 195 L 555 195" stroke="#06b6d4" stroke-width="2"/>
+
+  <!-- Mode Switch / Control Panel -->
+  <rect x="40" y="330" width="720" height="80" rx="6" fill="#151b28" stroke="#475569"/>
+  <text x="58" y="358" fill="#e2e8f0" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="bold">MANUAL MODE TOGGLE &amp; BENCH VERIFICATION</text>
+  <text x="58" y="382" fill="#94a3b8" font-family="sans-serif" font-size="11">Physical toggle switch enables High Mode (auto-dipping on glare). Tested on bench with LED beam indicators and live USB</text>
+  <text x="58" y="399" fill="#94a3b8" font-family="sans-serif" font-size="11">Serial Monitor output; full automotive headlight load/enclosure testing pending.</text>
+</svg>

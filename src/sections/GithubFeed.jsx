@@ -147,7 +147,7 @@ export default function GithubFeed() {
               Hardware Code Repositories on GitHub
             </h4>
             <p className="text-xs text-carbon-400">
-              Access the complete firmware repositories, KiCad circuit designs, and documentation directly on GitHub.
+              Access embedded firmware repositories, EasyEDA/KiCad hardware designs, Verilog work, and documentation on GitHub.
             </p>
           </div>
           <a

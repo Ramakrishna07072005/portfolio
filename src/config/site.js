@@ -2,7 +2,7 @@
  * =============================================================================
  * SITE CONFIGURATION
  * =============================================================================
- * Edit this single file to update your personal details, contact information,
+ * Edit this single file to update personal details, contact information,
  * social links, and resume location across the entire portfolio website.
  */
 
@@ -12,42 +12,39 @@ export const siteConfig = {
   shortName: "Ramakrishna",
   role: "Embedded Hardware Engineer",
   degree: "M.Tech VLSI & Embedded Systems",
-  institution: "Pondicherry Technological University",
+  institution: "Puducherry Technological University (PTU)",
   location: "Marakkanam, Tamil Nadu, India",
-  
+
   // Hero section badge and summary
-  heroBadge: "M.Tech VLSI & Embedded Systems • Hardware Prototyping",
-  headline: "Designing custom hardware, high-power motor drivers, and intelligent robotic systems.",
-  heroSummary: 
-    "Specialized in embedded hardware engineering, 2-layer SMD PCB design, and power electronics. Developing electronic systems from concept to working prototype with practical experience in robotics, motor drivers, and industrial automation.",
+  heroBadge: "M.Tech VLSI & Embedded Systems (PTU) • Hardware Prototyping",
+  headline: "Designing custom hardware, BLDC motor controllers, and intelligent robotic systems.",
+  heroSummary:
+    "B.Tech ECE graduate pursuing M.Tech in VLSI and Embedded Systems at Puducherry Technological University (2026–2028). Focused on embedded hardware, PCB design, power electronics, motor control, and robotics — building practical systems from concept and schematic capture to working hardware prototypes.",
 
   // Contact Information (Used in Hero, Contact section, and Footer)
   contact: {
     email: "ram6electronics@gmail.com",
     phone: "+91-9342245369",
     location: "Marakkanam, Tamil Nadu, India",
-    availability: "Available for Embedded Hardware & VLSI Opportunities",
+    availability: "Open to Embedded Hardware, PCB Design & VLSI Opportunities",
   },
 
   // Professional Profiles & Socials
   socials: {
-    // LinkedIn profile from your resume
     linkedin: "https://www.linkedin.com/in/ramakrishna-k-5548b526a",
-    // GitHub profile
     github: "https://github.com/Ramakrishna07072005",
   },
 
   // Resume Download Settings
   resume: {
-    // Relative path to your downloadable resume PDF in public/resume/
+    // Relative path to downloadable resume PDF in public/resume/
     downloadUrl: "./resume/Ramakrishna_Resume.pdf",
-    // Fallback interactive HTML resume view
+    // Interactive HTML resume view (synced with portfolio updates)
     viewHtmlUrl: "./resume/resume.html",
     filename: "Ramakrishna_Resume.pdf"
   },
 
-  // Live GitHub Repositories Feed (Optional)
-  // Set enabled to true to fetch public repositories directly from GitHub.
+  // Live GitHub Repositories Feed
   githubFeed: {
     enabled: true,
     username: "Ramakrishna07072005",
@@ -56,9 +53,9 @@ export const siteConfig = {
 
   // Quick stats shown in Hero / Highlights banner
   highlights: [
-    { label: "Hardware Platforms", value: "IRIS & Custom BLDC" },
-    { label: "Power Stage Design", value: "~10A Continuous Driver" },
-    { label: "Li-Ion Battery Pack", value: "12.6V 36Ah Custom" },
-    { label: "National Hackathon", value: "Semi-Finalist (Atomberg)" },
+    { label: "Active Hardware Builds", value: "IRIS & AtomQUEST BLDC" },
+    { label: "B.Tech ECE Record", value: "8.46 CGPA • Rank 9" },
+    { label: "Defence Electronics", value: "Chozha Win (Apr–Sep '26)" },
+    { label: "National Hackathon", value: "Atom Quest '25 Semi-Finalist" },
   ]
 };
