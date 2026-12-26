@@ -4,54 +4,40 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        carbon: {
-          950: '#06090f',
-          900: '#0b0f19',
-          850: '#101625',
-          800: '#161f33',
-          700: '#1f2b45',
-          600: '#2d3d5f',
-          500: '#475569',
-          400: '#64748b',
-          300: '#94a3b8',
-          200: '#cbd5e1',
-          100: '#f1f5f9',
+        surface: {
+          canvas: '#F8FAFC',
+          card: '#FFFFFF',
+          subtle: '#F1F5F9',
+          border: '#E2E8F0',
         },
-        copper: {
-          400: '#fbbf24',
-          500: '#f59e0b',
-          600: '#d97706',
-          700: '#b45309',
+        ink: {
+          primary: '#0F172A',
+          body: '#334155',
+          secondary: '#64748B',
+          muted: '#94A3B8',
         },
-        signal: {
-          emerald: '#10b981',
-          cyan: '#06b6d4',
-          amber: '#f59e0b',
-          red: '#ef4444',
-        }
+        accent: {
+          DEFAULT: '#2563EB',
+          hover: '#1D4ED8',
+          soft: '#EFF6FF',
+          border: '#BFDBFE',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
+        sans: ['Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
-      backgroundImage: {
-        'circuit-grid': 'radial-gradient(circle at 1px 1px, rgba(245, 158, 11, 0.08) 1px, transparent 0)',
-        'dots-pattern': 'radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0)',
+      boxShadow: {
+        card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.06)',
+        'card-hover': '0 4px 12px rgba(15, 23, 42, 0.06), 0 18px 34px -10px rgba(37, 99, 235, 0.14)',
+        'nav-scrolled': '0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08)',
       },
-      animation: {
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'trace': 'trace 8s ease-in-out infinite',
+      transitionTimingFunction: {
+        smooth: 'cubic-bezier(0.25, 1, 0.5, 1)',
       },
-      keyframes: {
-        trace: {
-          '0%, 100%': { opacity: '0.2', transform: 'translateY(0)' },
-          '50%': { opacity: '0.8', transform: 'translateY(-10px)' },
-        }
-      }
     },
   },
   plugins: [],
